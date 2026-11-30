@@ -714,11 +714,11 @@
         "nixpkgs": "nixpkgs_8"
       },
       "locked": {
-        "lastModified": 1796031519,
-        "narHash": "sha256-TgoszLwZNhDTQV6ZfoMKTr9brOh88maC9A5ThSoTHFU=",
+        "lastModified": 1796034996,
+        "narHash": "sha256-nazN2qzWOtxVbvIjhliH2YNNeqGs1a1vd20hENRUisI=",
         "owner": "AdamDunmore",
         "repo": "WebServer",
-        "rev": "8c0e4929349b5f1ce346b3599398434d104269e5",
+        "rev": "658255ef7f0d3a70a121a739a78d57fa277e057e",
         "type": "github"
       },
       "original": {
