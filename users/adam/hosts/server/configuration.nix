@@ -90,5 +90,10 @@ in
         };
     };
 
+    # Cockpit setup
+    services.cockpit = {
+        enable = true;
+    };
+
     networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 4040 ];
 }
