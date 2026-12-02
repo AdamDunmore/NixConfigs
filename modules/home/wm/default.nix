@@ -76,17 +76,19 @@ in
         ]);
 
         settings.modules.home.wm.module = let
-            SCREENSHOT_CMD = "GRIM_DEFAULT_DIR=~/Pictures/Screenshots ${pkgs.grim}/bin/grim -g \"$(${pkgs.slurp}/bin/slurp)\"";
+            SCREENSHOT_CMD = "GRIM_DEFAULT_DIR=~/Pictures/Screenshots ${pkgs.grim}/bin/grim";
+            SCREENSHOT_G_CMD = SCREENSHOT_CMD + " -g \"$(${pkgs.slurp}/bin/slurp)\"";
         in {
             modifier = "SUPER";
             keybinds = [
                 { mod = true; key = "Return"; dispatch = "spawn"; arg = "${cfg.defaults.terminal}/bin/${cfg.defaults.terminal.meta.mainProgram}"; }
                 { mod = true; sub_mod = "SHIFT"; key = "Q"; dispatch = "kill"; }
                 { mod = true; key = "D"; dispatch = "spawn_shell"; arg = "ags request app_menu"; }
-                { mod = true; sub_mod = "SHIFT"; key = "C"; dispatch = "reload"; }
+                { mod = true; key = "r"; dispatch = "reload"; }
                 { mod = true; key = "L"; dispatch = "spawn"; arg = "${cfg.defaults.locker}/bin/${cfg.defaults.locker.meta.mainProgram}"; }
                 { mod = true; key = "N"; dispatch = "spawn"; arg = "togglenight"; }
                 { mod = true; key = "C"; dispatch = "spawn_shell"; arg = SCREENSHOT_CMD; }
+                { mod = true; sub_mod = "SHIFT"; key = "C"; dispatch = "spawn_shell"; arg = SCREENSHOT_G_CMD; }
                 { mod = true; key = "B"; dispatch = "spawn_shell"; arg = "btwofi"; }
                 { mod = true; key = "T"; dispatch = "spawn_shell"; arg = "translate"; }
                 { mod = true; sub_mod = "SHIFT"; key = "T"; dispatch = "spawn_shell"; arg = "read_screen -s"; }
@@ -126,7 +128,7 @@ in
                 { mod = true; key = "F"; dispatch = "fullscreen"; }
                 { mod = true; sub_mod = "SHIFT"; key = "F"; dispatch = "floating"; }
 
-                { mod = true; key = "R"; dispatch = "mode"; arg = "resize"; }
+                { mod = true; sub_mod = "SHIFT"; key = "R"; dispatch = "mode"; arg = "resize"; }
 
                 { mod = false; key = "XF86AudioRaiseVolume"; dispatch = "spawn"; arg = "pactl set-sink-volume @DEFAULT_SINK@ +5%"; }
                 { mod = false; key = "XF86AudioLowerVolume"; dispatch = "spawn"; arg = "pactl set-sink-volume @DEFAULT_SINK@ -5%"; }
