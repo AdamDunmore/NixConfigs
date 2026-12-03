@@ -38,6 +38,7 @@ in
         custom-pkgs.cove
         custom-pkgs.jackify
         custom-pkgs.wfinfo-ng
+        custom-pkgs.wvkbd
 
         # TODO readd
         # inputs.watch-me.packages.${system}.default

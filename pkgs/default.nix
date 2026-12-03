@@ -6,4 +6,5 @@
     cove = import ./cove.nix { inherit pkgs; };
     jackify = import ./jackify.nix { inherit pkgs; };
     wfinfo-ng = import ./wfinfo-ng.nix { inherit pkgs; };
+    wvkbd = import ./wvkbd.nix { inherit pkgs; };
 }

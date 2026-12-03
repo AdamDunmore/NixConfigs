@@ -7,6 +7,7 @@ in
         ./notifications
 
         ./ags.nix
+        ./osk.nix
         ./waybar.nix
         ./wpaperd.nix
         ./wofi.nix
