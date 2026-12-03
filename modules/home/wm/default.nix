@@ -235,6 +235,7 @@ in
                     mpv
                     eog
                     firefox
+                    nautilus
                 ];
             };
         };

@@ -93,6 +93,14 @@ in
     # Cockpit setup
     services.cockpit = {
         enable = true;
+        openFirewall = true;
+        port = 9090;
+        settings = {
+            WebService = {
+                BindAddress = "100.66.5.15";
+                Origins = lib.mkForce "https://100.66.5.15:9090";
+            };
+        };
     };
 
     networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 4040 ];
