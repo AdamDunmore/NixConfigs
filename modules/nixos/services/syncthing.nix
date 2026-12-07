@@ -6,6 +6,10 @@ let
 in
 {
     config = mkIf cfg.enable {    
+        systemd.tmpfiles.rules = [
+            "d /home/${user}/Share 0755 ${user} users -"
+        ];
+
         services.syncthing = {
             enable = true;
             user = user;
@@ -49,6 +53,14 @@ in
                         id = "Notes";
                         path = "/home/${user}/Notes";
                         devices = [ "desktop" "laptop" "server"];
+                        ignorePerms = false;
+                    };
+
+
+                    "Share" = {
+                        id = "Share";
+                        path = "/home/${user}/Share";
+                        devices = [ "desktop" "laptop" "phone" "thor" "server" ];
                         ignorePerms = false;
                     };
                 };
