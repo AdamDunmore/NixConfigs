@@ -1,6 +1,7 @@
 { pkgs, user, lib, inputs, ... }:
 let
     docsDir = "/home/${user}/Notes";
+    go_markdown_server = import ../../../../pkgs/go-markdown-server.nix { inherit pkgs; };
 in
 {
     imports = [ inputs.webserver.nixosModules.default ];
@@ -65,26 +66,39 @@ in
         passwordFile = "/home/adam/p.txt"; # TODO move file to sops
     };
 
-    # Vivify Setup
-    systemd.services.vivify = {
+    # Vivify Setup TODO add mkIf false
+    # systemd.services.vivify = {
+        # wantedBy = [ "multi-user.target" ];
+        # after = [ "network.target" ];
+        # environment = {
+            # VIV_PORT = "4040";
+            # VIV_TIMEOUT = "0";
+        # };
+        # serviceConfig = {
+            # ExecStart = "${pkgs.vivify}/bin/vivify-server";
+            # User = user;
+            # Restart = "on-failure";
+
+            # NoNewPrivileges = true;
+            # PrivateTmp = true;
+            # PrivateDevices = true;
+            # ProtectProc = "invisible";
+            # ProcSubset = "pid";
+            # TemporaryFileSystem = [ "/:ro" ];
+            # BindReadOnlyPaths = [ "/nix/store" docsDir ];
+        # };
+    # };
+
+    systemd.services.go-markdown-server = {
         wantedBy = [ "multi-user.target" ];
         after = [ "network.target" ];
         environment = {
-            VIV_PORT = "4040";
-            VIV_TIMEOUT = "0";
+            CONTENT_DIR = "/home/${user}/Notes";
         };
         serviceConfig = {
-            ExecStart = "${pkgs.vivify}/bin/vivify-server";
+            ExecStart = "${go_markdown_server}/bin/go-markdown-server";
             User = user;
             Restart = "on-failure";
-
-            NoNewPrivileges = true;
-            PrivateTmp = true;
-            PrivateDevices = true;
-            ProtectProc = "invisible";
-            ProcSubset = "pid";
-            TemporaryFileSystem = [ "/:ro" ];
-            BindReadOnlyPaths = [ "/nix/store" docsDir ];
         };
     };
 
@@ -127,12 +141,14 @@ in
                         (mkReverseProxy "dash" "9090")
                         (mkReverseProxy "sync" "8384")
 
-                        # (mkReverseProxy "notes" "4040") # TODO fix
+                        (mkReverseProxy "notes" "8080")
                     ];
                 };
             };
         };
     };
+
+    environment.systemPackages = [ go_markdown_server ]; 
 
     networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 4040 80 ];
 }
