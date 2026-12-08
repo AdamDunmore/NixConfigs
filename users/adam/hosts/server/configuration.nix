@@ -1,7 +1,6 @@
-{ lib, user, inputs, pkgs, ... }:
+{ pkgs, user, lib, inputs, ... }:
 let
     docsDir = "/home/${user}/Notes";
-    port = 4040;
 in
 {
     imports = [ inputs.webserver.nixosModules.default ];
@@ -34,7 +33,7 @@ in
     # Syncthing TS addr
     services.syncthing = {
         settings.options.listenAddresses = [ "tcp://100.66.5.15:22000" ];
-        guiAddress = "100.66.5.15:8384";
+        guiAddress = "0.0.0.0:8384";
     };
 
     # Gonic Setup
@@ -51,7 +50,7 @@ in
             music-path = "/home/${user}/Music";            
             podcast-path = "/var/lib/gonic/podcasts";            
             playlists-path = "/var/lib/gonic/playlists"; 
-            listen-addr = "100.66.5.15:4747";
+            listen-addr = "127.0.0.1:4747";
             scan-interval = 1440;
         };
     };
@@ -61,7 +60,6 @@ in
         enable = true;
         user = user;
         environmentVariables = {
-            WEBSERVER_IP = "100.66.5.15";
             WEBSERVER_PORT = "1913";
         };
         passwordFile = "/home/adam/p.txt"; # TODO move file to sops
@@ -72,7 +70,7 @@ in
         wantedBy = [ "multi-user.target" ];
         after = [ "network.target" ];
         environment = {
-            VIV_PORT = toString port;
+            VIV_PORT = "4040";
             VIV_TIMEOUT = "0";
         };
         serviceConfig = {
@@ -97,11 +95,44 @@ in
         port = 9090;
         settings = {
             WebService = {
-                BindAddress = "100.66.5.15";
-                Origins = lib.mkForce "https://100.66.5.15:9090";
+                BindAddress = "127.0.0.1";
+                Origins = lib.mkForce "http://dash.plapatine.win";
+                AllowUnencrypted = true;
             };
         };
     };
 
-    networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 4040 ];
+    # Caddy Setup
+    services.caddy = let
+        mkReverseProxy = n: p: { 
+            match = [ { host = [ "${n}.plapatine.win" ]; } ];
+            handle = [
+                {
+                    handler = "reverse_proxy";
+                    upstreams = [ { dial = ":${p}"; } ];
+                }
+            ];
+
+        };
+    in {
+        enable = true;
+        settings = {
+            apps.http.servers = {
+                proxy = {
+                    automatic_https.disable = true;
+                    listen = [ "100.66.5.15:80" ];
+                    routes = [
+                        (mkReverseProxy "panel" "1913")
+                        (mkReverseProxy "subsonic" "4747")
+                        (mkReverseProxy "dash" "9090")
+                        (mkReverseProxy "sync" "8384")
+
+                        # (mkReverseProxy "notes" "4040") # TODO fix
+                    ];
+                };
+            };
+        };
+    };
+
+    networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 4040 80 ];
 }
