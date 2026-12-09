@@ -66,29 +66,6 @@ in
         passwordFile = "/home/adam/p.txt"; # TODO move file to sops
     };
 
-    # Vivify Setup TODO add mkIf false
-    # systemd.services.vivify = {
-        # wantedBy = [ "multi-user.target" ];
-        # after = [ "network.target" ];
-        # environment = {
-            # VIV_PORT = "4040";
-            # VIV_TIMEOUT = "0";
-        # };
-        # serviceConfig = {
-            # ExecStart = "${pkgs.vivify}/bin/vivify-server";
-            # User = user;
-            # Restart = "on-failure";
-
-            # NoNewPrivileges = true;
-            # PrivateTmp = true;
-            # PrivateDevices = true;
-            # ProtectProc = "invisible";
-            # ProcSubset = "pid";
-            # TemporaryFileSystem = [ "/:ro" ];
-            # BindReadOnlyPaths = [ "/nix/store" docsDir ];
-        # };
-    # };
-
     systemd.services.go-markdown-server = {
         wantedBy = [ "multi-user.target" ];
         after = [ "network.target" ];
@@ -140,15 +117,12 @@ in
                         (mkReverseProxy "subsonic" "4747")
                         (mkReverseProxy "dash" "9090")
                         (mkReverseProxy "sync" "8384")
-
                         (mkReverseProxy "notes" "8080")
                     ];
                 };
             };
         };
     };
-
-    environment.systemPackages = [ go_markdown_server ]; 
 
     networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 4040 80 ];
 }
