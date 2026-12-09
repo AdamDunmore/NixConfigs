@@ -297,11 +297,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794832857,
-        "narHash": "sha256-mMkNaBRjRIo3c2T4/CpqG/NVMihQTJ3wgJpn5hX7MLc=",
+        "lastModified": 1796819117,
+        "narHash": "sha256-m1gwmerlphJXi0CPEmHfbX2OEpML3uoSF7xXCk2O9SA=",
         "owner": "AdamDunmore",
         "repo": "NvimConfigs",
-        "rev": "2bd9bf6adb352da28bcd6172376f03cd29c0fcfa",
+        "rev": "2559492426041466fe8b9c85e86810a8e5e756eb",
         "type": "github"
       },
       "original": {
