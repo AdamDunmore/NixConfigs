@@ -1,4 +1,4 @@
-{ pkgs, user, lib, inputs, ... }:
+{ pkgs, user, lib, inputs, config, ... }:
 let
     docsDir = "/home/${user}/Notes";
     go_markdown_server = import ../../../../pkgs/go-markdown-server.nix { inherit pkgs; };
@@ -81,7 +81,7 @@ in
 
     # Cockpit setup
     services.cockpit = {
-        enable = true;
+        enable = false;
         openFirewall = true;
         port = 9090;
         settings = {
@@ -111,15 +111,30 @@ in
             apps.http.servers = {
                 proxy = {
                     automatic_https.disable = true;
-                    listen = [ "100.66.5.15:80" ];
+                    # listen = [ "100.66.5.15:80" ];
+                    listen = [ ":80" ];
                     routes = [
                         (mkReverseProxy "panel" "1913")
                         (mkReverseProxy "subsonic" "4747")
-                        (mkReverseProxy "dash" "9090")
+                        # (mkReverseProxy "dash" "9090")
                         (mkReverseProxy "sync" "8384")
                         (mkReverseProxy "notes" "8080")
                     ];
                 };
+            };
+        };
+    };
+
+    # Cloudflare Tunnels
+    services.cloudflared = {
+        enable = true;
+        tunnels."0c1e7c02-f177-4bd2-90bd-7bac223fb024" = {
+            credentialsFile = config.sops.secrets.cloudflare_token.path;
+            certificateFile = config.sops.secrets.cloudflare_cert_file.path; 
+            default = "http_status:404";
+            ingress = {
+                "*.plapatine.win" = "http://127.0.0.1:80"; 
+                "plapatine.win" = "http://127.0.0.1:80"; 
             };
         };
     };

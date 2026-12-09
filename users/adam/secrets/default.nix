@@ -54,6 +54,18 @@ in
                 key = "onedrive_pass";
                 mode = "0444";
             };
+
+            cloudflare_cert_file = { 
+                sopsFile = ./secrets.yaml;
+                key = "cloudflare_cert_file";
+                mode = "0444";
+            };
+
+            cloudflare_token = {
+                sopsFile = ./secrets.yaml;
+                key = "cloudflare_token";
+                mode = "0444";
+            };
         };
     };
 }
