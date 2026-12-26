@@ -10,6 +10,12 @@ in
             example = false;
             description = "Enables the audio module";
         };
+        enableLocal = mkOption {
+            type = lib.types.bool;
+            default = false;
+            example = true;
+            description = "Enables local models";
+        };
         enableRocm = mkOption {
             type = lib.types.bool;
             default = false;

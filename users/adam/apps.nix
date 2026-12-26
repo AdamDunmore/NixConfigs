@@ -9,6 +9,7 @@ in
         "org.vinegarhq.Sober"
         "io.mrarm.mcpelauncher"
         "com.github._0negal.Viper"
+        "one.flipperzero.qFlipper"
             
         # rec { # Amethyst 
         #     appId = "io.github.ChrisDKN.AmethystModManager";

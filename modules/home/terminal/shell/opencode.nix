@@ -13,22 +13,29 @@ in
             settings = {
                 model = "ollama/${model_small}";
 
-                provider.ollama = {
-                    npm = "@ai-sdk/openai-compatible";
-                    name = "Ollama";
-                    options = {
-                        baseURL = "http://127.0.0.1:11434/v1";
+                provider = { 
+                    google = {
+                        options = {
+                            apiKey = "{file:/run/secrets/google_api_key}";
+                        };
                     };
-
-                    models = {
-                        "${model_small}" = {
-                            name = model_small;
-                            tools = true;
+                    ollama = mkIf config.settings.modules.nixos.services.ai.enableLocal {
+                        npm = "@ai-sdk/openai-compatible";
+                        name = "Ollama";
+                        options = {
+                            baseURL = "http://127.0.0.1:11434/v1";
                         };
 
-                        "${model_large}" = {
-                            name = model_large;
-                            tools = true;
+                        models = {
+                            "${model_small}" = {
+                                name = model_small;
+                                tools = true;
+                            };
+
+                            "${model_large}" = {
+                                name = model_large;
+                                tools = true;
+                            };
                         };
                     };
                 };

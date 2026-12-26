@@ -8,9 +8,6 @@
         settings = {
            modules = {
                 enable = true;
-                nixos = {
-                    services.ai.enable = false;
-                };
                 home = {
                     apps.misc.drive.enable = false; # TODO fix rclone
                     apps.misc.discord.flavour = "concord";

@@ -66,6 +66,13 @@ in
                 key = "cloudflare_token";
                 mode = "0444";
             };
+
+            google_api_key = {
+                path = "/run/secrets/google_api_key";
+                sopsFile = ./secrets.yaml;
+                key = "google_api_key";
+                mode = "0444";
+            };
         };
     };
 }
