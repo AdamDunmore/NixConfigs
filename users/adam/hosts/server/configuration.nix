@@ -133,7 +133,6 @@ in
                                 {
                                     handler = "reverse_proxy";
                                     upstreams = [ { dial = "127.0.0.1:9120"; } ];
-                                    headers.request.set.Host = [ "127.0.0.1:9120" ];
                                 }
                             ];
                         }
@@ -186,10 +185,14 @@ in
                 provider = "gemini";
                 default = "gemini-3.8-flash";
             };
+            dashboard = {
+                trusted_proxies = [ "127.0.0.1" ];
+            };
             webapp = {
                 enabled = true;
                 host = "127.0.0.1";
                 port = 9120;
+                public_url = "http://100.66.5.15:9120";
             };
         };
     };
