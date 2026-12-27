@@ -73,6 +73,19 @@ in
                 key = "google_api_key";
                 mode = "0444";
             };
+            
+            hermes_dashboard_password = {
+                path = "/run/secrets/hermes_dashboard_password";
+                sopsFile = ./secrets.yaml;
+                key = "hermes_dashboard_password";
+                mode = "0444";
+            };
+            hermes_dashboard_secret = {
+                path = "/run/secrets/hermes_dashboard_secret";
+                sopsFile = ./secrets.yaml;
+                key = "hermes_dashboard_secret";
+                mode = "0444";
+            };
         };
     };
 }
