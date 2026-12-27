@@ -158,9 +158,21 @@ in
     };
 
     # Hermes Agent
+    sops.secrets = {
+        hermes_dashboard_password = {
+            key = "hermes_dashboard_password";
+        };
+        hermes_dashboard_secret = {
+            key = "hermes_dashboard_secret";
+        };
+    };
+
     sops.templates."hermes-env" = {
         content = ''
             GOOGLE_API_KEY=${config.sops.placeholder.google_api_key}
+            HERMES_DASHBOARD_BASIC_AUTH_USERNAME=${user}
+            HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=${config.sops.placeholder.hermes_dashboard_password}
+            HERMES_DASHBOARD_BASIC_AUTH_SECRET=${config.sops.placeholder.hermes_dashboard_secret}
         '';
         mode = "0400";
     };
