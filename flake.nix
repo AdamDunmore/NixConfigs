@@ -14,6 +14,7 @@
         waybar.url = "github:alexays/waybar"; 
         nix-flatpak.url = "github:gmodena/nix-flatpak";
         jovian.url = "github:Jovian-Experiments/Jovian-NixOS";
+        hermes-agent.url = "github:NousResearch/hermes-agent";
         neovim = {
             url = "github:AdamDunmore/NvimConfigs";
             inputs.nixpkgs.follows = "nixpkgs";

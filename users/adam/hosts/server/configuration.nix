@@ -4,7 +4,10 @@ let
     go_markdown_server = import ../../../../pkgs/go-markdown-server.nix { inherit pkgs; };
 in
 {
-    imports = [ inputs.webserver.nixosModules.default ];
+    imports = with inputs; [ 
+        hermes-agent.nixosModules.default
+        webserver.nixosModules.default
+    ];
 
     networking.hostName = "server";
     boot.loader.grub.efiSupport = true;
@@ -121,6 +124,21 @@ in
                         (mkReverseProxy "notes" "8080")
                     ];
                 };
+                hermes = {
+                    automatic_https.disable = true;
+                    listen = [ "100.66.5.15:9120" ];
+                    routes = [
+                        {
+                            handle = [
+                                {
+                                    handler = "reverse_proxy";
+                                    upstreams = [ { dial = "127.0.0.1:9120"; } ];
+                                    headers.request.set.Host = [ "127.0.0.1:9120" ];
+                                }
+                            ];
+                        }
+                    ];
+                };
             };
         };
     };
@@ -139,5 +157,30 @@ in
         };
     };
 
-    networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 4040 80 ];
+    # Hermes Agent
+    sops.templates."hermes-env" = {
+        content = ''
+            GOOGLE_API_KEY=${config.sops.placeholder.google_api_key}
+        '';
+        mode = "0400";
+    };
+
+    services.hermes-agent = {
+        enable = true;
+        addToSystemPackages = true;
+        environmentFiles = [ config.sops.templates."hermes-env".path ];
+        settings = {
+            model = {
+                provider = "gemini";
+                default = "gemini-3.8-flash";
+            };
+            webapp = {
+                enabled = true;
+                host = "127.0.0.1";
+                port = 9120;
+            };
+        };
+    };
+
+    networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 4040 80 9120 ];
 }
