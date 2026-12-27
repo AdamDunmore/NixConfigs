@@ -2,6 +2,14 @@
 let
     docsDir = "/home/${user}/Notes";
     go_markdown_server = import ../../../../pkgs/go-markdown-server.nix { inherit pkgs; };
+    hermesGooglePlugin = pkgs.runCommand "google" {} ''
+        cp -r ${pkgs.fetchFromGitHub {
+            owner = "NousResearch";
+            repo = "hermes-official-plugins";
+            rev = "035163ebd1e1163f5ae3bb9a4510781372ace7ca";
+            hash = "sha256-NMH9ewK2FN5450U8zs9oQCCc2vVpaQ6SHS2mAl0fplA=";
+        }}/google $out
+    '';
 in
 {
     imports = with inputs; [ 
@@ -180,7 +188,9 @@ in
         enable = true;
         addToSystemPackages = true;
         environmentFiles = [ config.sops.templates."hermes-env".path ];
+        extraPlugins = [ hermesGooglePlugin ];
         settings = {
+            plugins.enabled = [ "google" ];
             model = {
                 provider = "gemini";
                 default = "gemini-3.8-flash";
