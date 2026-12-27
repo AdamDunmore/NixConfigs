@@ -38,8 +38,10 @@ in
         custom-pkgs.brave-origin
         custom-pkgs.cove
         custom-pkgs.jackify
+        custom-pkgs.openwf
         custom-pkgs.wfinfo-ng
         custom-pkgs.wvkbd
+        custom-pkgs.space-ninja-server
 
         # TODO readd
         # inputs.watch-me.packages.${system}.default
