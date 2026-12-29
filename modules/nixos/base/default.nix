@@ -83,10 +83,82 @@ in
             };
 
             # Enable Steam
-            programs.steam = {
+            programs.steam = let
+                compatVdf = pkgs.writeText "compatibilitytool.vdf" ''
+                    "compatibilitytools"
+                    {
+                        "compat_tools"
+                        {
+                            "Gamescope-Proton"
+                            {
+                                "install_path" "."
+                                "display_name" "Gamescope + Proton Experimental"
+                                "from_oslist"  "windows"
+                                "to_oslist"    "linux"
+                            }
+                        }
+                    }
+                '';
+
+                manifestVdf = pkgs.writeText "toolmanifest.vdf" ''
+                    "manifest"
+                    {
+                        "version" "2"
+                        "commandline" "/gamescope-proton %verb%"
+                        "use_sessions" "1"
+                        "compatmanager_layer_name" "proton"
+                    }
+                '';
+
+                wrapper = pkgs.writeShellScript "gamescope-proton" ''
+                    set -euo pipefail
+
+                    VERB="''${1:-}"
+                    shift || true
+
+                    find_proton() {
+                        if [ -n "''${PROTON_BIN:-}" ] && [ -x "$PROTON_BIN" ]; then
+                            echo "$PROTON_BIN"
+                            return 0
+                        fi
+
+                        for p in \
+                            "$HOME/.local/share/Steam/steamapps/common/Proton - Experimental/proton" \
+                            /media/*/SteamLibrary/steamapps/common/"Proton - Experimental"/proton; do
+                            if [ -x "$p" ]; then
+                                echo "$p"
+                                return 0
+                            fi
+                        done
+
+                        echo "gamescope-proton: Proton Experimental not found" >&2
+                        return 1
+                    }
+
+                    PROTON="$(find_proton)"
+
+                    if [ "$VERB" = "waitforexitandrun" ]; then
+                        exec ${pkgs.gamescope}/bin/gamescope \
+                            -w 1920 -h 1080 \
+                            -S fit \
+                            -F linear \
+                            -- "$PROTON" "$VERB" "$@"
+                    else
+                        exec "$PROTON" "$VERB" "$@"
+                    fi
+                '';
+
+                gamescope-proton = pkgs.runCommandLocal "gamescope-proton" {} ''
+                    mkdir -p $out/gamescope-proton
+                    ln -s ${compatVdf} $out/gamescope-proton/compatibilitytool.vdf
+                    ln -s ${manifestVdf} $out/gamescope-proton/toolmanifest.vdf
+                    ln -s ${wrapper} $out/gamescope-proton/gamescope-proton
+                '';
+            in {
                 enable = true;
                 remotePlay.openFirewall = true;
-                dedicatedServer.openFirewall = true; 
+                dedicatedServer.openFirewall = true;
+                extraCompatPackages = [ gamescope-proton ];
             };
 
             # Music scrobbling
