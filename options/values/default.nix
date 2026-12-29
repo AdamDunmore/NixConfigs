@@ -6,6 +6,7 @@ in
     imports = [
         ./colours.nix
         ./font.nix
+        ./prefs.nix
     ];
 
     options.settings.values = {
