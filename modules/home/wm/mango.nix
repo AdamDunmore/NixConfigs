@@ -35,6 +35,9 @@ in
                     "unfocused_opacity:1.0,app_id:com.stremio.Stremio"
                 ];
 
+                # Enable compose key TODO add option
+                xkb_rules_options = "compose:ralt";
+
                 # Monitors
                 monitor_rule="name:^eDP-1$,scale:2";
             };
