@@ -197,7 +197,7 @@ in
             programs.niri.enable = true;
         })
 
-        ( mkIf true { # TODO add option
+        ( mkIf cfg.localsend {
             programs.localsend.enable = true;
         })
     ];
