@@ -42,6 +42,7 @@ in
         custom-pkgs.wfinfo-ng
         custom-pkgs.wvkbd
         custom-pkgs.space-ninja-server
+        custom-pkgs.vertoxr
 
         # TODO readd
         # inputs.watch-me.packages.${system}.default

@@ -7,6 +7,7 @@
     jackify = import ./jackify.nix { inherit pkgs; };
     openwf = import ./openwf.nix { inherit pkgs; };
     space-ninja-server = import ./space-ninja-server.nix { inherit pkgs; };
+    vertoxr = import ./vertoxr.nix { inherit pkgs; };
     wfinfo-ng = import ./wfinfo-ng.nix { inherit pkgs; };
     wvkbd = import ./wvkbd.nix { inherit pkgs; };
 }
